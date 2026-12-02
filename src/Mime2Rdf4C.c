@@ -21,6 +21,7 @@ typedef struct mime2Rdf4C_ParserConfig {
 		JSONLDConfig* jsonld_config;
 		TTLConfig* turtle_config;
 		TrigConfig* trig_config;
+		RIFPSParser* rifps_config;
 	};
 } Mime2Rdf4C_ParserConfig;
 
@@ -85,10 +86,12 @@ void free_Mime2Rdf4CParserConfig(Mime2Rdf4C_ParserConfig* config){
 				free_JSONLDConfig(config->jsonld_config);
 			}
 			break;
+		case PARSERTYPE_RIFPS:
+			free_RIFPSParser(config->rifps_config);
+			break;
 		case PARSERTYPE_NQUADS:
 		case PARSERTYPE_TURTLE:
 		case PARSERTYPE_TRIG:
-		case PARSERTYPE_RIFPS:
 			break;
 	}
 	free(config);
@@ -105,10 +108,16 @@ int Mime2Rdf4C_set_baseiri(Mime2Rdf4C_ParserConfig* config, const char* baseiri)
 				return -1;
 			}
 			break;
+		case PARSERTYPE_RIFPS:
+			config->rifps_config = RIFPSParser_set_base(
+					config->rifps_config, baseiri);
+			if (config->rifps_config == NULL){
+				return -1;
+			}
+			break;
 		case PARSERTYPE_NQUADS:
 		case PARSERTYPE_TURTLE:
 		case PARSERTYPE_TRIG:
-		case PARSERTYPE_RIFPS:
 			break;
 		default:
 			return -1;
@@ -204,7 +213,7 @@ int64_t Mime2Rdf4C_parse(
 		case PARSERTYPE_TRIG:
 			return parse_trig(input, hook, hook_data, config->trig_config);
 		case PARSERTYPE_RIFPS:
-			return parse_rifps(input, hook, hook_data, config->config);
+			return parse_rifps(input, hook, hook_data, config->rifps_config);
 		default:
 			return -2;
 	}
