@@ -63,6 +63,8 @@ void free_Mime2Rdf4CParserConfig(Mime2Rdf4C_ParserConfig*);
 int Mime2Rdf4C_set_option(Mime2Rdf4C_ParserConfig*, const char* option, const char* value);
 
 int Mime2Rdf4C_set_baseiri(Mime2Rdf4C_ParserConfig*, const char*);
+int Mime2Rdf4C_set_prefix(Mime2Rdf4C_ParserConfig*, const char* label, const char* iri);
+bool Mime2Rdf4C_iterate_over_prefixes(Mime2Rdf4C_ParserConfig*, bool (*iter_function)(const char*, const char*, void*), void* user);
 
 int Mime2Rdf4C_enable_LoadDocumentCallback_over_http(
 					Mime2Rdf4C_ParserConfig*);

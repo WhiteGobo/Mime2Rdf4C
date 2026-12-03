@@ -126,6 +126,28 @@ int Mime2Rdf4C_set_baseiri(Mime2Rdf4C_ParserConfig* config, const char* baseiri)
 }
 
 
+int Mime2Rdf4C_set_prefix(Mime2Rdf4C_ParserConfig* config, const char* label, const char* iri)
+{
+	if(config == NULL) return -1;
+	switch(config->parserid){
+		case PARSERTYPE_RIFPS:
+			config->rifps_config = RIFPSParser_set_prefix(config->rifps_config, label, iri);
+			if (config->rifps_config == NULL){
+				return -1;
+			}
+			break;
+		case PARSERTYPE_JSONLD:
+		case PARSERTYPE_NQUADS:
+		case PARSERTYPE_TURTLE:
+		case PARSERTYPE_TRIG:
+			break;
+		default:
+			return -1;
+	}
+	return 0;
+}
+
+
 int Mime2Rdf4C_enable_LoadDocumentCallback_over_http(
 					Mime2Rdf4C_ParserConfig* config)
 {
@@ -218,4 +240,21 @@ int64_t Mime2Rdf4C_parse(
 			return -2;
 	}
 	return 0;
+}
+
+
+bool Mime2Rdf4C_iterate_over_prefixes(Mime2Rdf4C_ParserConfig* config, bool (*iter_function)(const char*, const char*, void*), void* user)
+{
+	if(config == NULL) return -1;
+	switch(config->parserid){
+		case PARSERTYPE_RIFPS:
+			return RIFPSParser_iterate_over_prefixes(config->rifps_config, iter_function, user);
+		case PARSERTYPE_JSONLD:
+		case PARSERTYPE_NQUADS:
+		case PARSERTYPE_TURTLE:
+		case PARSERTYPE_TRIG:
+		default:
+			return true;
+	}
+	return false;
 }
