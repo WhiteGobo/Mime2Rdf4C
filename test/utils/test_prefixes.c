@@ -30,6 +30,7 @@ int main(int argc, char *argv[]){
 
 
 static bool test_rifps1(){
+	fprintf(stderr, "test_rifps1\n");
 	int err = 0;
 	char* tmp = NULL;
 
@@ -57,6 +58,7 @@ static bool test_rifps1(){
 }
 
 static bool test_rifps2(){
+	fprintf(stderr, "test_rifps2\n");
 	int err = 0;
 	char* tmp = NULL;
 
