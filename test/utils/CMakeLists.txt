@@ -1,3 +1,5 @@
+include(test_prefixes.cmake)
+
 add_executable(Mime2Rdf4C_test_jsonldcontext
 	test_jsonldcontext.c
 )
