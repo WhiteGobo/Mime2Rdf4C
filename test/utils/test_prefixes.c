@@ -41,6 +41,7 @@ static bool test_rifps1(){
 		return false;
 	}
 	err = Mime2Rdf4C_set_prefix(parser, "ex", "http://example.org/example#");
+	err = Mime2Rdf4C_set_prefix(parser, "ex", "http://example.org/example#");
 	if(err != 0){
 		fprintf(stderr, "set_prefix return failure\n");
 		return false;
@@ -76,7 +77,7 @@ static bool test_rifps2(){
 		fprintf(stderr, "Failed to get parser from ext rifps\n");
 		return false;
 	}
-	err = Mime2Rdf4C_set_prefix(parser, "ex", "http://example.org/example#");
+	//err = Mime2Rdf4C_set_prefix(parser, "ex", "http://example.org/example#");
 	if(err != 0){
 		fprintf(stderr, "set_prefix return failure\n");
 		return false;

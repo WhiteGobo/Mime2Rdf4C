@@ -29,14 +29,16 @@ typedef struct mime2Rdf4C_ParserConfig {
 static Mime2Rdf4C_ParserConfig* Mime2Rdf4C_get_parser(PARSERTYPE t){
 	Mime2Rdf4C_ParserConfig* ret;
 	ret = malloc(sizeof(Mime2Rdf4C_ParserConfig));
-	ret->config = NULL;
 	ret->parserid = t;
 	switch (t){
+		case PARSERTYPE_RIFPS:
+			ret->rifps_config = RIFPSParser_new();
+			return ret;
 		case PARSERTYPE_JSONLD:
 		case PARSERTYPE_NQUADS:
 		case PARSERTYPE_TURTLE:
 		case PARSERTYPE_TRIG:
-		case PARSERTYPE_RIFPS:
+			ret->config = NULL;
 			return ret;
 		default:
 			free(ret);
