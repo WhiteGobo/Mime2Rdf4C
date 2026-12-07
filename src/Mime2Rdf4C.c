@@ -117,8 +117,14 @@ int Mime2Rdf4C_set_baseiri(Mime2Rdf4C_ParserConfig* config, const char* baseiri)
 				return -1;
 			}
 			break;
-		case PARSERTYPE_NQUADS:
 		case PARSERTYPE_TURTLE:
+			config->turtle_config = TTLConfig_set_baseiri(
+					config->turtle_config, baseiri);
+			if (config->turtle_config == NULL){
+				return -1;
+			}
+			break;
+		case PARSERTYPE_NQUADS:
 		case PARSERTYPE_TRIG:
 			break;
 		default:

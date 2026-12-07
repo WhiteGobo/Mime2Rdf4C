@@ -1,4 +1,5 @@
 include(test_prefixes.cmake)
+include(test_baseiri.cmake)
 
 add_executable(Mime2Rdf4C_test_jsonldcontext
 	test_jsonldcontext.c
