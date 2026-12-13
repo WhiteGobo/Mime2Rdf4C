@@ -30,6 +30,13 @@ FetchContent_Declare(
 )
 FetchContent_MakeAvailable(CInterfaceRIF)
 
+FetchContent_Declare(
+	TurtleSerializer
+	GIT_REPOSITORY https://github.com/WhiteGobo/TurtleSerializer.git
+	FIND_PACKAGE_ARGS
+)
+FetchContent_MakeAvailable(TurtleSerializer)
+
 #packages needed for testing:
 
 FetchContent_Declare(

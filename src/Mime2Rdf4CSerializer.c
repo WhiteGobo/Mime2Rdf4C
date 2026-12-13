@@ -4,6 +4,7 @@
 #include <CInterfaceOxJsonld.h>
 #include <NQuadsRDF.h>
 #include <CInterfaceOxTTL.h>
+#include <TurtleSerializer.h>
 
 
 typedef enum {
@@ -20,7 +21,7 @@ typedef struct mime2Rdf4C_SerializerConfig {
 		void* config;
 		JSONLDSerializer* jsonld_config;
 		NQuadsSerializer* nquads_config;
-		TTLSerializer* turtle_config;
+		TurtleSerializer* turtle_config;
 		TrigSerializer* trig_config;
 	};
 } Mime2Rdf4C_SerializerConfig;
@@ -78,7 +79,7 @@ int64_t Mime2Rdf4C_add(const char* subject, uint8_t subject_type,
 					graph_id, graph_type,
 					config->nquads_config);
 		case SERIALIZERTYPE_TURTLE:
-			return TTL_SER_add(subject, subject_type, predicate,
+			return TurtleSerializer_add(subject, subject_type, predicate,
 					object, object_suffix, object_type,
 					graph_id, graph_type,
 					config->turtle_config);
@@ -101,7 +102,7 @@ char* Mime2Rdf4C_finish(Mime2Rdf4C_SerializerConfig* config){
 			ret = NQuadsRDF_SER_finish(config->nquads_config);
 			break;
 		case SERIALIZERTYPE_TURTLE:
-			ret = TTL_SER_finish(config->turtle_config);
+			ret = TurtleSerializer_serialize(config->turtle_config);
 			break;
 		case SERIALIZERTYPE_TRIG:
 			ret = Trig_SER_finish(config->trig_config);
@@ -124,7 +125,7 @@ static Mime2Rdf4C_SerializerConfig* Mime2Rdf4C_get_serializer(SERIALIZERTYPE t){
 			ret->nquads_config = NQuadsRDF_SER_start();
 			return ret;
 		case SERIALIZERTYPE_TURTLE:
-			ret->turtle_config = TTL_SER_start();
+			ret->turtle_config = TurtleSerializer_new();
 			return ret;
 		case SERIALIZERTYPE_TRIG:
 			ret->trig_config = Trig_SER_start();
@@ -132,4 +133,19 @@ static Mime2Rdf4C_SerializerConfig* Mime2Rdf4C_get_serializer(SERIALIZERTYPE t){
 	}
 	free(ret);
 	return NULL;
+}
+
+int RDFSerializer_set_prefix(RDFSerializer* config, const char* label, const char* iri)
+{
+	int err;
+	switch(config->serializerid){
+		case SERIALIZERTYPE_TURTLE:
+			return TurtleSerializer_set_prefix(
+					config->turtle_config, label, iri);
+		case SERIALIZERTYPE_JSONLD:
+		case SERIALIZERTYPE_NQUADS:
+		case SERIALIZERTYPE_TRIG:
+			return 0;
+	}
+	return 1;
 }

@@ -28,9 +28,10 @@ static Mime2Rdf4CParserData Mime2Rdf4C_Parser_List[] = {
 	{.type=NULL, .is_context_aware=false},
 };
 
-
+//TODO rename to RDFParser and RDFSerializer
 typedef struct mime2Rdf4C_ParserConfig Mime2Rdf4C_ParserConfig;
 typedef struct mime2Rdf4C_SerializerConfig Mime2Rdf4C_SerializerConfig;
+typedef Mime2Rdf4C_SerializerConfig RDFSerializer;
 
 #ifndef TRIPLEHANDLER_DEFINED
 #define TRIPLEHANDLER_DEFINED
@@ -106,6 +107,7 @@ int64_t Mime2Rdf4C_add(const char* subject, uint8_t subject_type,
                 uint8_t object_type,
                 const char* graph_id, uint8_t graph_type,
                 Mime2Rdf4C_SerializerConfig* serializer);
+int RDFSerializer_set_prefix(RDFSerializer*, const char* label, const char* iri);
 
 char* Mime2Rdf4C_finish(Mime2Rdf4C_SerializerConfig* config);
 

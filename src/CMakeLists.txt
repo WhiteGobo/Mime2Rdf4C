@@ -14,6 +14,10 @@ target_link_libraries(Mime2Rdf4C PUBLIC
 	CInterfaceRIF
 )
 
+target_link_libraries(Mime2Rdf4C PRIVATE
+	TurtleSerializer
+)
+
 target_include_directories(Mime2Rdf4C PUBLIC
 	"${PROJECT_BINARY_DIR}"
 )
