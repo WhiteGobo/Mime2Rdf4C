@@ -48,6 +48,20 @@
       "purpose": "Multiple graphs.",
       "input": "roundtrip/0027-in.nq",
       "inputtype": "text/nquads"
+    }, {
+      "@id": "#tjs12",
+      "@type": ["m2rdf4c:RoundtripTest"],
+      "name": "test some special characters",
+      "purpose": "sadf",
+      "input": "roundtrip/js12-in.nq",
+      "inputtype": "text/nquads"
+    }, {
+      "@id": "#tnt12",
+      "@type": ["m2rdf4c:RoundtripTest"],
+      "name": "literal_with_LINE_FEED",
+      "purpose": "literal with LINE FEED from N-Triples",
+      "input": "roundtrip/nt12-in.nq",
+      "inputtype": "text/nquads"
     }
   ]
 }

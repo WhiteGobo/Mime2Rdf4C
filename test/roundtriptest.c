@@ -34,10 +34,12 @@ int main(int argc, char *argv[]){
 	const char* starttype = "text/nquads";
 	bool are_same_graphs;
 	err = parse_args(argc, argv);
+	fprintf(stderr, "qq1 %s\n", inputfile);
 	if (0 != err){
 		fprintf(stderr, "parsing args failed\n");
 		exit(EXIT_FAILURE);
 	}
+	fprintf(stderr, "qq2 %s\n", inputfile);
 	initial = load_initial_string();
 	if (initial == NULL){
 		fprintf(stderr, "failed loading initial string.");
@@ -110,6 +112,7 @@ static int parse_args(int argc, char *argv[]){
 	if (inputfile == NULL){
 		return 2;
 	}
+	fprintf(stderr, "qq0 %s\n", inputfile);
 	return err;
 }
 
@@ -161,7 +164,7 @@ char* load_initial_string(){
 	long fsize;
 	FILE *f = fopen(inputfile, "rb");
 	if (f == NULL) {
-		fprintf(stderr, "Couldnt open ''\n", inputfile);
+		fprintf(stderr, "Couldnt open '%s'\n", inputfile);
 		return NULL;
 	}
 	fseek(f, 0, SEEK_END);
@@ -211,6 +214,23 @@ char* roundtrip(const char* initial, const char* starttype){
 	return new_data;
 }
 
+static int8_t wrapper_Mime2Rdf4C_add(
+                const char* subject, uint8_t subject_type,
+                const char* predicate,
+                const char* object, const char* object_suffix,
+                uint8_t object_type,
+                const char* graphid, uint8_t graph_type,
+                void* user)
+{
+	int8_t ret;
+	fprintf(stderr, "%s\n", object);
+	ret = Mime2Rdf4C_add(subject, subject_type, predicate,
+			object, object_suffix, object_type,
+			graphid, graph_type,
+			(Mime2Rdf4C_SerializerConfig*) user);
+	return ret;
+}
+
 static char* transform_media(const char* data, const char* last, const char* next){
 	int64_t err;
 	Mime2Rdf4C_ParserConfig* parser_cfg;
@@ -224,7 +244,7 @@ static char* transform_media(const char* data, const char* last, const char* nex
 		return NULL;
 	}
 
-	err = Mime2Rdf4C_parse(data, (TripleHandler*) Mime2Rdf4C_add,
+	err = Mime2Rdf4C_parse(data, wrapper_Mime2Rdf4C_add,
 			serializer_cfg, parser_cfg);
 	free_Mime2Rdf4CParserConfig(parser_cfg);
 	if (err != 0){
